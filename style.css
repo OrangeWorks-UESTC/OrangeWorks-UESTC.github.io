@@ -458,3 +458,42 @@ a.research-card { display: block; }
 .page-hero.dark-hero .photo::after {
     background: linear-gradient(90deg, rgba(3,6,14,.6) 0%, rgba(3,6,14,.3) 45%, rgba(3,6,14,0) 75%), linear-gradient(to top, rgba(3,6,14,.55) 0%, transparent 40%);
 }
+
+/* ==================== People page: groups of member cards ==================== */
+
+.team-page { padding-top: clamp(50px, 6vw, 90px); }
+.team-group + .team-group { margin-top: clamp(56px, 7vw, 100px); }
+.team-group h2 {
+    font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2;
+    padding-bottom: 16px; margin-bottom: 32px; border-bottom: 1px solid var(--white);
+}
+.people-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 24px; }
+.person-card { display: block; min-width: 0; }
+.person-card .portrait {
+    position: relative; display: grid; place-items: center; overflow: hidden;
+    aspect-ratio: 4 / 5; border-radius: 4px; margin-bottom: 18px;
+    background: radial-gradient(circle at 32% 24%, #ffb46a, #f56a0e 48%, #a8430a 100%);
+}
+.person-card .portrait span { font-size: clamp(44px, 5vw, 72px); font-weight: 800; letter-spacing: -.04em; color: #fff; }
+.person-card .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.person-card:hover .portrait img { transform: scale(1.04); }
+.person-card h3 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.person-card h3 a:hover { color: var(--orange-text); }
+.person-card .position { margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--orange-text); }
+.person-card .mail { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--dim); border-bottom: 1px solid var(--line); word-break: break-all; }
+.person-card .mail:hover { color: var(--orange-text); border-bottom-color: var(--orange); }
+.person-card .area { margin-top: 10px; font-size: 15px; line-height: 1.5; color: #3b4049; }
+.person-card .more { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--white); }
+.person-card .more svg { width: 14px; height: 14px; transition: transform .2s; }
+.person-card .more:hover, .person-card.open:hover .more { color: var(--orange-text); }
+.person-card .more:hover svg, .person-card.open:hover .more svg { transform: translateX(4px); }
+
+.person-card.open .portrait { background: transparent; border: 1px dashed #b6bac3; transition: border-color .2s, background .2s; }
+.person-card.open .portrait span { color: #b6bac3; font-weight: 300; transition: color .2s; }
+.person-card.open:hover .portrait { border-color: var(--orange); background: #fff; }
+.person-card.open:hover .portrait span { color: var(--orange); }
+.person-card.open .area { color: var(--dim); }
+
+@media (max-width: 1100px) { .people-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .people-grid { grid-template-columns: repeat(2, 1fr); gap: 30px 16px; } .person-card h3 { font-size: 18px; } }
+@media (max-width: 420px) { .people-grid { grid-template-columns: 1fr; } .person-card .portrait { max-width: 260px; } }
