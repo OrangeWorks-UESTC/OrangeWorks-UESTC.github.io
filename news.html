@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070a">
+<meta name="description" content="Latest news from Orange Works.">
+<title>News | Orange Works</title>
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header id="siteHeader">
+    <div class="bar">
+        <a href="index.html" class="brand" aria-label="Orange Works home">
+            <img src="logo/logo.png" alt="ORANGE WORKS" width="174" height="58">
+        </a>
+        <button class="menu-button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="about.html">About</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="news.html" aria-current="page">News</a></li>
+            <li><a href="people.html">People</a></li>
+            <li><a href="join.html" class="cta">Join us</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+
+<section class="page-hero">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="photo" data-photo="image/news" aria-hidden="true"></div>
+    <div class="page-hero-content">
+        <div class="kicker">Latest news</div>
+        <h1>What is<br>happening.</h1>
+        <p>Papers, awards, and announcements from Orange Works.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="news-list">
+        <a class="news-item" href="about.html">
+            <div class="news-date">Dec 2026</div>
+            <div>
+                <h3>Orange Works goes online.</h3>
+                <p>The lab website launches with our research frontiers, publications, and how to join.</p>
+            </div>
+            <div class="publication-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></div>
+        </a>
+
+        <a class="news-item" href="publications.html">
+            <div class="news-date">Jul 2026</div>
+            <div>
+                <h3>Fair-Eye Net receives the Best Paper Award at IEEE EMBC 2026.</h3>
+                <p>Our fair, trustworthy, multimodal glaucoma AI system was recognized at the IEEE Engineering in Medicine and Biology Conference.</p>
+            </div>
+            <div class="publication-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></div>
+        </a>
+
+        <a class="news-item" href="https://arxiv.org/abs/2607.04673" target="_blank" rel="noopener noreferrer">
+            <div class="news-date">2026</div>
+            <div>
+                <h3>GlaKG accepted at IEEE BIBM 2026.</h3>
+                <p>A biomarker-centric fundus knowledge graph for explainable glaucoma diagnosis and risk assessment.</p>
+            </div>
+            <div class="publication-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></div>
+        </a>
+
+        <!-- Add a news item: copy one <a class="news-item"> block above, put it first, and change the date, headline, text and link. -->
+    </div>
+</section>
+
+<section class="next">
+    <h2>Meet the people behind the work.</h2>
+    <a href="people.html" class="button button-primary">People <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+</section>
+
+</main>
+
+<footer>
+    <div class="footer-top">
+        <a href="index.html" aria-label="Orange Works home">
+            <img src="logo/logo.png" alt="ORANGE WORKS" width="228" height="76" loading="lazy">
+        </a>
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="research.html">Research</a>
+            <a href="publications.html">Publications</a>
+            <a href="news.html">News</a>
+            <a href="people.html">People</a>
+            <a href="join.html">Join us</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> Orange Works. All rights reserved.</span>
+        <span>Original Research in AI and Next-Generation Engineering</span>
+    </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
