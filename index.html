@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORANGE Lab | Advanced AI Research Laboratory, UESTC</title>
+<meta name="description" content="ORANGE: Original Research in AI and Next-Generation Engineering. Advanced AI Research Laboratory at the University of Electronic Science and Technology of China.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23111'/%3E%3Ccircle cx='50' cy='60' r='24' fill='none' stroke='%23f2f2f2' stroke-width='11'/%3E%3Cpath d='M50 30C38 30 30 22 29 12c12 0 20 7 21 18z' fill='%23f2f2f2'/%3E%3Cpath d='M52 30c1-11 9-18 21-18-1 10-9 18-21 18z' fill='%23f2f2f2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --panel: #171717;
+    --line: #2a2a2a;
+    --text: #f2f2f2;
+    --muted: #a3a3a3;
+    --accent: #ff8a1f;
+    --max: 1040px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Navigation */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(15, 15, 15, 0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; letter-spacing: 0.3em; font-size: 15px; }
+  .brand svg { width: 26px; height: 26px; }
+  .nav nav { display: flex; gap: 26px; }
+  .nav nav a { text-decoration: none; color: var(--muted); font-size: 14px; }
+  .nav nav a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { text-align: center; padding: 96px 0 88px; border-bottom: 1px solid var(--line); }
+  .hero svg { width: 132px; height: 132px; }
+  .hero h1 { margin: 18px 0 6px; font-size: 44px; font-weight: 600; letter-spacing: 0.42em; padding-left: 0.42em; }
+  .hero .full { margin: 0; font-size: 17px; color: var(--text); }
+  .hero .full b { color: var(--accent); font-weight: 600; }
+  .hero .sub { margin: 18px 0 0; font-size: 19px; }
+  .hero .uni { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+  .hero .tag { margin: 40px auto 0; max-width: 620px; font-size: 22px; font-weight: 300; }
+  .hero .tag span { display: block; margin-top: 6px; font-size: 15px; color: var(--muted); }
+  .btns { margin-top: 36px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 10px 22px; border: 1px solid var(--text); border-radius: 999px; text-decoration: none; font-size: 14px; }
+  .btn.solid { background: var(--text); color: var(--bg); }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.solid:hover { background: var(--accent); color: var(--bg); }
+
+  /* Sections */
+  section { padding: 76px 0; border-bottom: 1px solid var(--line); }
+  h2 { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent); }
+  h3.lead { margin: 0 0 28px; font-size: 28px; font-weight: 400; line-height: 1.35; max-width: 760px; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  .cols { max-width: 760px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 26px 24px; }
+  .card .num { font-size: 13px; color: var(--accent); letter-spacing: 0.15em; }
+  .card h4 { margin: 8px 0 4px; font-size: 20px; font-weight: 600; }
+  .card .zh { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .card ul { margin: 0; padding-left: 18px; color: #d4d4d4; font-size: 15px; }
+  .card li { margin-bottom: 6px; }
+
+  .pubs { list-style: none; margin: 0; padding: 0; max-width: 820px; }
+  .pubs li { padding: 18px 0; border-top: 1px solid var(--line); }
+  .pubs li:last-child { border-bottom: 1px solid var(--line); }
+  .pubs .title { font-weight: 600; }
+  .pubs .venue { color: var(--muted); font-size: 15px; }
+  .badge { display: inline-block; margin-left: 8px; padding: 1px 10px; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; font-size: 12px; vertical-align: middle; }
+
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+  .person { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .person .avatar { width: 56px; height: 56px; border-radius: 50%; background: #262626; display: grid; place-items: center; font-weight: 600; margin-bottom: 14px; }
+  .person .name { font-weight: 600; }
+  .person .role { color: var(--muted); font-size: 14px; }
+  .person.open { border-style: dashed; }
+
+  footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; text-align: center; }
+
+  @media (max-width: 820px) {
+    .grid { grid-template-columns: 1fr; }
+    .nav nav { display: none; }
+    .hero { padding: 64px 0; }
+    .hero h1 { font-size: 32px; }
+    .hero .tag { font-size: 19px; }
+    h3.lead { font-size: 23px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="60" r="24" fill="none" stroke="#f2f2f2" stroke-width="11"/>
+        <path d="M50 30C38 30 30 22 29 12c12 0 20 7 21 18z" fill="#f2f2f2"/>
+        <path d="M52 30c1-11 9-18 21-18-1 10-9 18-21 18z" fill="#f2f2f2"/>
+      </svg>
+      ORANGE
+    </a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#team">Team</a>
+      <a href="#join">Join</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <svg viewBox="0 0 100 100" role="img" aria-label="ORANGE Lab logo">
+        <circle cx="50" cy="60" r="24" fill="none" stroke="#f2f2f2" stroke-width="11"/>
+        <path d="M50 30C38 30 30 22 29 12c12 0 20 7 21 18z" fill="#f2f2f2"/>
+        <path d="M52 30c1-11 9-18 21-18-1 10-9 18-21 18z" fill="#f2f2f2"/>
+      </svg>
+      <h1>ORANGE</h1>
+      <p class="full"><b>O</b>riginal <b>R</b>esearch in <b>A</b>I and <b>N</b>ext-<b>G</b>eneration <b>E</b>ngineering</p>
+      <p class="sub">Advanced AI Research Laboratory</p>
+      <p class="uni">University of Electronic Science and Technology of China</p>
+      <p class="tag">From Retina to Orbit: Trustworthy AI for Imaging at Every Scale
+        <span>从视网膜到地球轨道：面向多尺度成像的可信人工智能</span>
+      </p>
+      <div class="btns">
+        <a class="btn solid" href="#research">Our Research</a>
+        <a class="btn" href="#join">Join Us</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <h3 class="lead">We build AI that reads what the human eye cannot, from a micron-scale retinal scan to a satellite image of the Earth.</h3>
+      <div class="cols">
+        <p>ORANGE is an AI research laboratory at the University of Electronic Science and Technology of China (UESTC). Our work covers two application domains, medicine and aerospace, connected by a shared methodological core in imaging, multimodal learning, and trustworthy AI.</p>
+        <p class="muted">ORANGE 实验室立足电子科技大学，面向医学与空天两大应用领域，以成像智能、多模态学习和可信人工智能为共同的方法内核，开展原创性研究。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <h2>Research</h2>
+      <h3 class="lead">Two domains, one methodological core.</h3>
+      <div class="grid">
+        <div class="card">
+          <div class="num">01</div>
+          <h4>Medical Intelligence</h4>
+          <p class="zh">医学智能</p>
+          <ul>
+            <li>Ophthalmic AI and glaucoma diagnosis</li>
+            <li>Biomarker discovery and progression modeling</li>
+            <li>Medical knowledge graphs</li>
+            <li>Multimodal clinical agents</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h4>Aerospace Intelligence</h4>
+          <p class="zh">空天智能</p>
+          <ul>
+            <li>Satellite imagery analysis</li>
+            <li>Remote sensing detection and segmentation</li>
+            <li>UAV infrared detection and tracking</li>
+            <li>Perception for inspection platforms</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h4>Core Methods</h4>
+          <p class="zh">共性方法</p>
+          <ul>
+            <li>Label-efficient and unsupervised learning</li>
+            <li>Multimodal fusion</li>
+            <li>Fairness and trustworthiness</li>
+            <li>Lightweight deployment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap">
+      <h2>Publications</h2>
+      <h3 class="lead">Selected work.</h3>
+      <ul class="pubs">
+        <li>
+          <div class="title">Fair-Eye Net: A Fair, Trustworthy, Multimodal Integrated Glaucoma Full Chain AI System <span class="badge">Best Paper Award</span></div>
+          <div class="venue">IEEE EMBC 2026</div>
+        </li>
+        <!-- Add more entries by copying this block:
+        <li>
+          <div class="title">Paper title</div>
+          <div class="venue">Authors. Venue, Year. <a href="#">PDF</a> <a href="#">Code</a></div>
+        </li>
+        -->
+      </ul>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <h2>Team</h2>
+      <h3 class="lead">People.</h3>
+      <div class="people">
+        <div class="person">
+          <div class="avatar">CH</div>
+          <div class="name">Cheng Huang 黄成</div>
+          <div class="role">Principal Investigator</div>
+        </div>
+        <div class="person open">
+          <div class="avatar">+</div>
+          <div class="name">You?</div>
+          <div class="role">PhD, MSc, and undergraduate positions open</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <h2>Join Us</h2>
+      <h3 class="lead">We are recruiting students and research assistants who want to do original work.</h3>
+      <div class="cols">
+        <p>We welcome applicants with a background in computer science, electronic engineering, biomedical engineering, remote sensing, or related fields. Send your CV and a short note on what you want to work on.</p>
+        <p class="muted">欢迎计算机、电子信息、生物医学工程、遥感等背景的同学加入。请将简历和研究兴趣简述发送至下方邮箱。</p>
+        <div class="btns" style="justify-content:flex-start">
+          <a class="btn solid" href="mailto:orange.lab.uestc@outlook.com">orange.lab.uestc@outlook.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    &copy; <span id="y">2026</span> ORANGE Lab, University of Electronic Science and Technology of China
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
