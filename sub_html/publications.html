@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070a">
+<meta name="description" content="Selected publications from Orange Works.">
+<title>Publications | Orange Works</title>
+<link rel="icon" type="image/png" href="logo/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header id="siteHeader">
+    <div class="bar">
+        <a href="index.html" class="brand" aria-label="Orange Works home">
+            <img src="logo/logo.png" alt="ORANGE WORKS" width="174" height="58">
+        </a>
+        <button class="menu-button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="about.html">About</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="publications.html" aria-current="page">Publications</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="people.html">People</a></li>
+            <li><a href="join.html" class="cta">Join us</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+
+<section class="page-hero">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="photo" data-photo="image/publications" aria-hidden="true"></div>
+    <div class="page-hero-content">
+        <div class="kicker">Publications</div>
+        <h1>Selected<br>publications.</h1>
+        <p>Research contributions in artificial intelligence and computational medicine.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="publication-list">
+
+        <a class="publication" href="https://arxiv.org/abs/2607.04673" target="_blank" rel="noopener noreferrer">
+            <div class="publication-year">2026</div>
+            <div>
+                <h3>GlaKG: A Biomarker-Centric Fundus Knowledge Graph for Explainable Glaucoma Diagnosis and Risk Assessment</h3>
+                <p>IEEE BIBM 2026</p>
+            </div>
+            <div class="publication-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg>
+            </div>
+        </a>
+
+        <div class="publication">
+            <div class="publication-year">2026</div>
+            <div>
+                <h3>Fair-Eye Net: A Fair, Trustworthy, Multimodal Integrated Glaucoma Full Chain AI System</h3>
+                <p>IEEE EMBC 2026 <em>Best Paper Award</em></p>
+            </div>
+            <div></div>
+        </div>
+
+        <!-- Add more published papers here. Copy one block above.
+             Use <a class="publication" href="..."> when there is a link, <div class="publication"> when there is none. -->
+
+    </div>
+</section>
+
+<section class="next">
+    <h2>Meet the people behind the work.</h2>
+    <a href="people.html" class="button button-primary">People <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+</section>
+
+</main>
+
+<footer>
+    <div class="footer-top">
+        <a href="index.html" aria-label="Orange Works home">
+            <img src="logo/logo.png" alt="ORANGE WORKS" width="228" height="76" loading="lazy">
+        </a>
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="research.html">Research</a>
+            <a href="publications.html">Publications</a>
+            <a href="news.html">News</a>
+            <a href="people.html">People</a>
+            <a href="join.html">Join us</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> Orange Works. All rights reserved.</span>
+        <span>Original Research in AI and Next-Generation Engineering</span>
+    </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
