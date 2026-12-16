@@ -29,15 +29,17 @@ img { display: block; max-width: 100%; }
 /* ==================== Navigation ==================== */
 
 header {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    transition: background-color .3s, box-shadow .3s, border-color .3s, color .3s;
-    background: #fff;
+    position: absolute; top: 0; left: 0; right: 0; z-index: 100;
+    background: transparent;
     color: var(--white);
-    border-bottom: 1px solid var(--line);
 }
-header.solid {
-    box-shadow: 0 6px 24px rgba(12,14,18,.07);
+/* on the dark photo hero: white text, with a faint shade behind it for legibility */
+header.on-dark {
+    color: #fff;
+    background: linear-gradient(to bottom, rgba(3,6,14,.5), rgba(3,6,14,0));
 }
+header.on-dark .nav-links .cta { border-color: rgba(255,255,255,.65); }
+header.on-dark .menu-button { color: #fff; }
 .bar {
     display: flex; align-items: center; justify-content: space-between;
     padding: 14px var(--pad);
@@ -279,8 +281,9 @@ footer { padding: 64px var(--pad) 34px; border-top: 1px solid var(--line); backg
     .nav-links {
         display: none; position: absolute; top: 100%; left: 0; right: 0;
         flex-direction: column; align-items: flex-start; gap: 22px;
-        padding: 28px var(--pad) 34px; background: #fff; border-bottom: 1px solid var(--line);
+        padding: 28px var(--pad) 34px; background: #fff; color: var(--white); border-bottom: 1px solid var(--line);
     }
+    header.on-dark .nav-links .cta { border-color: rgba(12,14,18,.55); }
     .nav-links.open { display: flex; }
     .hero { padding-top: 130px; }
     .about-grid { grid-template-columns: 1fr; }
