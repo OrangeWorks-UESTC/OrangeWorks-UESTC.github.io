@@ -466,7 +466,7 @@ a.research-card { display: block; }
 .team-group h2 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 26px; }
 .team-group h2::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 14px; background: var(--orange); }
 
-.people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 20px; }
 
 /* avatar on the left, text on the right */
 .person-card {
@@ -485,8 +485,10 @@ a.research-card { display: block; }
 }
 .person-card .portrait span { font-size: 28px; font-weight: 800; letter-spacing: -.03em; color: #fff; }
 .person-card .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+/* the initials are only a stand-in: hide them whenever a picture is present (they would show through a transparent PNG) */
+.person-card .portrait:has(img) span { visibility: hidden; }
 
-.person-card h3 { font-size: 18px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; }
+.person-card h3 { font-size: 18px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .person-card h3 a:hover { color: var(--orange-text); }
 .person-card .position { margin-top: 4px; font-size: 14px; color: var(--orange-text); }
 .person-card .mail { justify-self: start; margin-top: 4px; font-size: 14px; color: var(--dim); word-break: break-all; }
@@ -505,8 +507,9 @@ a.research-card { display: block; }
 .person-card.open:hover .portrait { border-color: var(--orange); }
 .person-card.open:hover .portrait span { color: var(--orange); }
 
-@media (max-width: 420px) {
+@media (max-width: 460px) {
     .people-grid { grid-template-columns: 1fr; }
+    .person-card h3 { white-space: normal; }
     .person-card { grid-template-columns: 64px 1fr; column-gap: 16px; padding: 18px; }
     .person-card .portrait { width: 64px; height: 64px; }
 }
