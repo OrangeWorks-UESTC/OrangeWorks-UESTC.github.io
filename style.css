@@ -335,9 +335,10 @@ a.research-card { display: block; }
     content: ""; position: absolute; inset: 0;
     background: linear-gradient(90deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,.15) 40%, rgba(255,255,255,0) 65%);
 }
-.page-hero-content { position: relative; z-index: 2; max-width: 1100px; }
-.page-hero h1 { margin-top: 24px; font-size: clamp(46px, 8vw, 124px); font-weight: 800; line-height: .96; letter-spacing: -.045em; }
-.page-hero p { margin-top: 28px; max-width: 34em; font-size: clamp(17px, 1.6vw, 21px); color: #3b4049; font-weight: 400; }
+.page-hero-content { position: relative; z-index: 2; max-width: 1400px; }
+.page-hero h1 { margin-top: 22px; font-size: clamp(32px, 4.6vw, 72px); font-weight: 800; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+@media (min-width: 941px) { .page-hero h1 { white-space: nowrap; } }
+.page-hero p { margin-top: 22px; max-width: 48em; font-size: clamp(17px, 1.6vw, 21px); color: #3b4049; font-weight: 400; }
 .page-hero-content > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
 .page-hero-content > :nth-child(2) { animation-delay: .08s; }
 .page-hero-content > :nth-child(3) { animation-delay: .16s; }
