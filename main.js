@@ -23,8 +23,10 @@ function useLogo(img, file) {
     img.onerror = () => { img.onerror = null; img.src = LOGO_ON_DARK; };
     img.src = file;
 }
+const pageHero = document.querySelector('.page-hero');
 function syncHeader() {
-    const onDark = !!heroSection && heroSection.classList.contains('has-photo');
+    const onDark = (!!heroSection && heroSection.classList.contains('has-photo'))
+        || (!!pageHero && pageHero.classList.contains('dark-hero'));
     header.classList.toggle('on-dark', onDark);
     useLogo(brandLogo, onDark ? LOGO_ON_DARK : LOGO_ON_LIGHT);
 }
@@ -109,7 +111,23 @@ document.querySelectorAll('.photo[data-photo]').forEach(layer => {
         probe.onload = () => {
             layer.style.backgroundImage = 'url("' + base + extensions[i] + '")';
             layer.classList.add('loaded');
-            layer.parentElement.classList.add('has-photo');
+            const box = layer.parentElement;
+            box.classList.add('has-photo');
+            /* A dark picture at the top of a page turns the title and the bar white.
+               It is detected automatically; add class "dark-hero" or "light-hero"
+               to the section to decide by hand. */
+            if (box.classList.contains('page-hero') && !box.classList.contains('dark-hero') && !box.classList.contains('light-hero')) {
+                try {
+                    const c = document.createElement('canvas');
+                    c.width = 32; c.height = 16;
+                    const g = c.getContext('2d');
+                    g.drawImage(probe, 0, 0, 32, 16);
+                    const d = g.getImageData(0, 0, 32, 16).data;
+                    let sum = 0;
+                    for (let k = 0; k < d.length; k += 4) sum += 0.2126 * d[k] + 0.7152 * d[k + 1] + 0.0722 * d[k + 2];
+                    if (sum / (d.length / 4) < 115) box.classList.add('dark-hero');
+                } catch (err) { /* picture could not be read; leave the page as it is */ }
+            }
             syncHeader();
         };
         probe.onerror = () => attempt(i + 1);

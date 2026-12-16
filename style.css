@@ -446,3 +446,15 @@ a.research-card { display: block; }
     .profile-row { grid-template-columns: 1fr; gap: 20px; }
     .timeline li { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* ==================== Dark picture at the top of a subpage ==================== */
+
+.page-hero { transition: color .4s; }
+.page-hero.dark-hero { background: #03060e; color: #fff; }
+.page-hero.dark-hero::before { display: none; }
+.page-hero.dark-hero .kicker { color: #ffa25a; }
+.page-hero.dark-hero .kicker::before { background: #ffa25a; }
+.page-hero.dark-hero p { color: #dde1e7; }
+.page-hero.dark-hero .photo::after {
+    background: linear-gradient(90deg, rgba(3,6,14,.6) 0%, rgba(3,6,14,.3) 45%, rgba(3,6,14,0) 75%), linear-gradient(to top, rgba(3,6,14,.55) 0%, transparent 40%);
+}
