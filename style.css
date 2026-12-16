@@ -35,15 +35,6 @@ header {
     color: var(--white);
     border-bottom: 1px solid var(--line);
 }
-/* transparent while the bar sits on the dark photo hero */
-header.over-dark {
-    background: linear-gradient(to bottom, rgba(3,6,14,.55), rgba(3,6,14,0));
-    background-color: transparent;
-    color: #fff;
-    border-bottom-color: transparent;
-}
-header.over-dark .nav-links .cta { border-color: rgba(255,255,255,.65); }
-header.over-dark .menu-button { color: #fff; }
 header.solid {
     box-shadow: 0 6px 24px rgba(12,14,18,.07);
 }

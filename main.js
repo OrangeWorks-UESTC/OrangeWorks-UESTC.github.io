@@ -9,28 +9,19 @@ function setMenu(open) {
     menuButton.setAttribute('aria-expanded', String(open));
     syncHeader();
 }
-/* Over a dark photo hero the bar is transparent with white text and the white logo.
-   Once the hero has scrolled past, it turns white with dark text and the dark logo. */
-const heroSection = document.querySelector('.hero');
-const brandLogo = document.querySelector('.brand img');
-const LOGO_ON_DARK = 'logo/logo.png';
+/* The bar stays white on every page, so it always shows the dark-text logo. */
+const LOGO_FALLBACK = 'logo/logo.png';
 const LOGO_ON_LIGHT = 'logo/logo-dark.png';
-new Image().src = LOGO_ON_LIGHT;
 
 function useLogo(img, file) {
     if (!img || img.getAttribute('src') === file) return;
-    img.onerror = () => { img.onerror = null; img.src = LOGO_ON_DARK; };
+    img.onerror = () => { img.onerror = null; img.src = LOGO_FALLBACK; };
     img.src = file;
 }
 function syncHeader() {
-    const open = menu.classList.contains('open');
-    const overDark = !!heroSection && heroSection.classList.contains('has-photo') && !open
-        && window.scrollY < heroSection.offsetHeight - header.offsetHeight;
-    header.classList.toggle('over-dark', overDark);
-    header.classList.toggle('solid', !overDark && (window.scrollY > 40 || open));
-    useLogo(brandLogo, overDark ? LOGO_ON_DARK : LOGO_ON_LIGHT);
+    header.classList.toggle('solid', window.scrollY > 40 || menu.classList.contains('open'));
 }
-document.querySelectorAll('footer img').forEach(img => useLogo(img, LOGO_ON_LIGHT));
+document.querySelectorAll('.brand img, footer img').forEach(img => useLogo(img, LOGO_ON_LIGHT));
 menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
 menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
 window.addEventListener('scroll', syncHeader, { passive: true });
@@ -113,7 +104,6 @@ document.querySelectorAll('.photo[data-photo]').forEach(layer => {
             layer.style.backgroundImage = 'url("' + base + extensions[i] + '")';
             layer.classList.add('loaded');
             layer.parentElement.classList.add('has-photo');
-            syncHeader();
         };
         probe.onerror = () => attempt(i + 1);
         probe.src = base + extensions[i];
