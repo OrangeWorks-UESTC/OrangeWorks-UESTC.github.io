@@ -21,7 +21,7 @@
         <ul class="nav-links" id="navLinks">
             <li><a href="about.html">About</a></li>
             <li><a href="research.html">Research</a></li>
-            <li><a href="publications.html">PublicationS</a></li>
+            <li><a href="publications.html">Publications</a></li>
             <li><a href="news.html">News</a></li>
             <li><a href="people.html" aria-current="page">People</a></li>
             <li><a href="join.html" class="cta">Join Us</a></li>
@@ -36,27 +36,89 @@
     <div class="photo" data-photo="image/people" aria-hidden="true"></div>
     <div class="page-hero-content">
         <div class="kicker">People</div>
-        <h1>Member</h1>
+        <h1>Members</h1>
     </div>
 </section>
 
-<section class="section">
-    <div class="team-card">
-        <div class="avatar" aria-hidden="true">CH</div>
-        <div>
-            <div class="role">Founder & Principal Investigator</div>
-            <h3><a href="member/cheng-huang.html">Cheng Huang, Ph.D.</a></h3>
-            <p>Ophthalmology AI, AI for Health Care, Remote Sensing, Low-Resource Language Processing, Quantitative Finance</p>
+<section class="section team-page">
+
+    <!-- ============ Principal Investigator ============ -->
+    <div class="team-group">
+        <h2>Principal Investigator</h2>
+        <div class="people-grid">
+
+            <article class="person-card">
+                <a class="portrait" href="member/cheng-huang.html" tabindex="-1" aria-hidden="true">
+                    <span>CH</span>
+                    <!-- Portrait: upload image/cheng-huang.jpg (4:5, about 800 x 1000). Until then the initials show. -->
+                    <img src="image/cheng-huang.jpg" alt="" loading="lazy" onerror="this.remove()">
+                </a>
+                <h3><a href="member/cheng-huang.html">Cheng Huang, Ph.D.</a></h3>
+                <p class="position">Founder &amp; Principal Investigator</p>
+                <a class="mail" href="mailto:orange.lab.uestc@outlook.com">orange.lab.uestc@outlook.com</a>
+                <p class="area">Ophthalmology AI, AI for Health Care, Remote Sensing, Low-Resource Language Processing, Quantitative Finance</p>
+                <a class="more" href="member/cheng-huang.html">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+            </article>
+
         </div>
     </div>
 
-    <!-- Add a member: copy the team-card block above and change the initials, role, name and interests. -->
+    <!-- ============ Add a group when the first person joins ============
+         Copy this whole block, change the heading, and fill in one person-card per member.
+         Suggested headings, in this order:
+         Postdoctoral Researchers / PhD Students / Master's Students / Research Staff / Research Interns
 
-    <div class="roles">
-        <h3>Your name could be next.</h3>
-        <p>We are looking for researchers and students who want to do original work across artificial intelligence, medicine, and Earth and space science.</p>
-        <a href="join.html" class="button button-outline">How to join <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+    <div class="team-group">
+        <h2>PhD Students</h2>
+        <div class="people-grid">
+
+            <article class="person-card">
+                <a class="portrait" href="member/firstname-lastname.html" tabindex="-1" aria-hidden="true">
+                    <span>FL</span>
+                    <img src="image/firstname-lastname.jpg" alt="" loading="lazy" onerror="this.remove()">
+                </a>
+                <h3><a href="member/firstname-lastname.html">Firstname Lastname</a></h3>
+                <p class="position">PhD Student</p>
+                <a class="mail" href="mailto:name@example.com">name@example.com</a>
+                <p class="area">Research area in a few words</p>
+                <a class="more" href="member/firstname-lastname.html">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+            </article>
+
+        </div>
     </div>
+    -->
+
+    <!-- ============ Open seats ============ -->
+    <div class="team-group">
+        <h2>Open seats</h2>
+        <div class="people-grid">
+            <a class="person-card open" href="join.html">
+                <div class="portrait"><span>+</span></div>
+                <h3>Postdoctoral Researcher</h3>
+                <p class="area">This seat is open.</p>
+                <span class="more">How to join <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span>
+            </a>
+            <a class="person-card open" href="join.html">
+                <div class="portrait"><span>+</span></div>
+                <h3>PhD Student</h3>
+                <p class="area">This seat is open.</p>
+                <span class="more">How to join <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span>
+            </a>
+            <a class="person-card open" href="join.html">
+                <div class="portrait"><span>+</span></div>
+                <h3>Master's Student</h3>
+                <p class="area">This seat is open.</p>
+                <span class="more">How to join <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span>
+            </a>
+            <a class="person-card open" href="join.html">
+                <div class="portrait"><span>+</span></div>
+                <h3>Research Intern</h3>
+                <p class="area">This seat is open.</p>
+                <span class="more">How to join <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span>
+            </a>
+        </div>
+    </div>
+
 </section>
 
 </main>
@@ -80,6 +142,10 @@
         <span>Original Research in AI and Next-Generation Engineering</span>
     </div>
 </footer>
+
+<script src="main.js"></script>
+</body>
+</html>
 
 <script src="main.js"></script>
 </body>
