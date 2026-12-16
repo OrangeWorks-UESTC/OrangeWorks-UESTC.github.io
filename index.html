@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORANGE Lab | Advanced AI Research Laboratory, UESTC</title>
+<meta name="description" content="ORANGE: Original Research in AI and Next-Generation Engineering. An AI research laboratory at the University of Electronic Science and Technology of China, working on imaging from the retina to Earth orbit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Ccircle cx='50' cy='60' r='24' fill='none' stroke='%23fff' stroke-width='11'/%3E%3Cpath d='M50 30C38 30 30 22 29 12c12 0 20 7 21 18z' fill='%23fff'/%3E%3Cpath d='M52 30c1-11 9-18 21-18-1 10-9 18-21 18z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #000;
+    --paper: #fff;
+    --mist: #f1f2ef;
+    --text: #161616;
+    --soft: #5c5f5a;
+    --rule: #d9dbd5;
+    --orange: #f28c00;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", SimSun, serif;
+    --sans: "Helvetica Neue", "Segoe UI", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+  /* Dark band: navigation and hero share the logo's black field */
+  .dark { background: var(--ink); color: #fff; }
+
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.34em; }
+  .brand svg { width: 30px; height: 30px; }
+  .nav nav { display: flex; gap: 30px; }
+  .nav nav a { text-decoration: none; font-size: 15px; color: #b9bbb6; }
+  .nav nav a:hover { color: #fff; }
+
+  .hero { padding: 84px 0 0; }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(44px, 8.2vw, 104px);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+  }
+  .hero .zh {
+    margin: 18px 0 0;
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.6vw, 30px);
+    color: #b9bbb6;
+    letter-spacing: 0.08em;
+  }
+  .hero .intro { margin: 40px 0 0; max-width: 34em; font-size: 19px; color: #e4e5e1; }
+  .hero .acro { margin: 14px 0 0; font-size: 15px; color: #8e918b; }
+  .btns { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 24px; border: 1px solid currentColor; text-decoration: none; font-size: 15px; }
+  .dark .btn.fill { background: #fff; color: var(--ink); border-color: #fff; }
+  .dark .btn:hover { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+
+  /* Scale ruler: the lab's subjects placed on a logarithmic length axis */
+  .scale { position: relative; margin-top: 96px; padding: 78px 0 132px; }
+  .scale .axis {
+    position: relative; height: 13px;
+    border-bottom: 1px solid #fff;
+    background-image: linear-gradient(to right, #6d706a 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%;
+    transform-origin: left center;
+    animation: draw 1.4s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .scale .axis::after { content: ""; position: absolute; right: 0; top: 0; width: 1px; height: 100%; background: #6d706a; }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .scale ol { list-style: none; margin: 0; padding: 0; }
+  .scale li { position: absolute; left: var(--x); top: 78px; }
+  .scale li::before {
+    content: ""; position: absolute; left: -5px; top: 8px;
+    width: 10px; height: 10px; border-radius: 50%; background: var(--orange);
+  }
+  .scale li span { position: absolute; left: -5px; white-space: nowrap; font-size: 14px; line-height: 1.35; color: #b9bbb6; }
+  .scale li b { display: block; font-family: var(--serif); font-weight: 400; font-size: 21px; color: #fff; }
+  .scale li.below span { top: 34px; }
+  .scale li.above span { bottom: 8px; }
+  .scale li.end span { left: auto; right: -5px; text-align: right; }
+  .scale .cap { position: absolute; bottom: 34px; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 13px; color: #8e918b; }
+
+  /* Light body */
+  section { padding: 96px 0; }
+  section.tint { background: var(--mist); }
+  h2 { margin: 0 0 44px; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; }
+  h2 small { display: block; margin-top: 8px; font-size: 18px; color: var(--soft); letter-spacing: 0.08em; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .two p { margin: 0 0 16px; max-width: 30em; }
+  .two .cn { color: var(--soft); }
+  .lede { font-family: var(--serif); font-size: 26px; line-height: 1.4; }
+
+  .rows { border-top: 1px solid var(--text); }
+  .row { display: grid; grid-template-columns: 300px 1fr; gap: 40px; padding: 34px 0; border-bottom: 1px solid var(--rule); }
+  .row h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 27px; line-height: 1.2; }
+  .row h3 small { display: block; margin-top: 6px; font-family: var(--sans); font-size: 15px; color: var(--soft); letter-spacing: 0.08em; }
+  .row ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 40px; }
+  .row li { padding: 5px 0; break-inside: avoid; }
+  .row.shared { border-bottom-color: var(--text); }
+  .row.shared h3 { color: #b86a00; }
+
+  .pubs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--text); }
+  .pubs li { padding: 26px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: baseline; }
+  .pubs .title { font-family: var(--serif); font-size: 22px; line-height: 1.35; max-width: 32em; }
+  .pubs .venue { color: var(--soft); font-size: 15px; text-align: right; white-space: nowrap; }
+  .pubs .award { display: block; color: #b86a00; }
+
+  .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .person .name { font-family: var(--serif); font-size: 24px; }
+  .person .role { color: var(--soft); font-size: 15px; margin-top: 4px; }
+  .person.open .name { color: var(--soft); }
+
+  .join { background: var(--ink); color: #fff; }
+  .join h2 small { color: #b9bbb6; }
+  .join p { margin: 0 0 14px; max-width: 34em; color: #e4e5e1; }
+  .join .cn { color: #8e918b; }
+  .mail { display: inline-block; margin-top: 22px; font-family: var(--serif); font-size: clamp(20px, 3.2vw, 34px); color: #fff; text-decoration-color: var(--orange); text-underline-offset: 8px; text-decoration-thickness: 2px; word-break: break-all; }
+  .mail:hover { color: var(--orange); }
+
+  footer { background: var(--ink); color: #8e918b; font-size: 14px; padding: 28px 0 44px; border-top: 1px solid #2b2c29; }
+
+  @media (max-width: 860px) {
+    .nav nav { display: none; }
+    .hero { padding-top: 48px; }
+    .two { grid-template-columns: 1fr; gap: 8px; }
+    .row { grid-template-columns: 1fr; gap: 16px; }
+    .row ul { columns: 1; }
+    .pubs li { grid-template-columns: 1fr; gap: 8px; }
+    .pubs .venue { text-align: left; }
+    .people { grid-template-columns: 1fr; gap: 28px; }
+    section { padding: 68px 0; }
+    /* ruler becomes a vertical list */
+    .scale { margin-top: 56px; padding: 0 0 56px 22px; border-left: 1px solid #fff; }
+    .scale .axis, .scale .cap { display: none; }
+    .scale li { position: relative; left: auto; top: auto; padding: 0 0 26px; }
+    .scale li:last-child { padding-bottom: 0; }
+    .scale li::before { left: -27px; top: 9px; }
+    .scale li span, .scale li.end span { position: static; text-align: left; white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .scale .axis { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="dark" id="top">
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="60" r="24" fill="none" stroke="#fff" stroke-width="11"/>
+          <path d="M50 30C38 30 30 22 29 12c12 0 20 7 21 18z" fill="#fff"/>
+          <path d="M52 30c1-11 9-18 21-18-1 10-9 18-21 18z" fill="#fff"/>
+        </svg>
+        ORANGE
+      </a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#team">Team</a>
+        <a href="#join">Join</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <h1>From retina<br>to orbit</h1>
+      <p class="zh">从视网膜到地球轨道</p>
+      <p class="intro">ORANGE is an AI research laboratory at the University of Electronic Science and Technology of China. We study how machines read images at every scale, in medicine and in aerospace.</p>
+      <p class="acro">Original Research in AI and Next-Generation Engineering</p>
+      <div class="btns">
+        <a class="btn fill" href="#research">See our research</a>
+        <a class="btn" href="#join">Join the lab</a>
+      </div>
+
+      <div class="scale" role="img" aria-label="A logarithmic length scale from one micrometre to one thousand kilometres, marking what the lab images: a retinal capillary at 10 micrometres, the optic disc at 1.8 millimetres, a drone at 1 metre, a satellite image swath at 10 kilometres, and low Earth orbit at 500 kilometres.">
+        <div class="axis"></div>
+        <ol>
+          <li class="below" style="--x: 8.33%"><span><b>10 µm</b>Retinal capillary 视网膜毛细血管</span></li>
+          <li class="above" style="--x: 27.1%"><span><b>1.8 mm</b>Optic disc 视盘</span></li>
+          <li class="below" style="--x: 50%"><span><b>1 m</b>Drone 无人机</span></li>
+          <li class="above" style="--x: 83.33%"><span><b>10 km</b>Image swath 影像幅宽</span></li>
+          <li class="below end" style="--x: 97.5%"><span><b>500 km</b>Low Earth orbit 近地轨道</span></li>
+        </ol>
+        <div class="cap"><span>1 µm</span><span>Length, logarithmic scale 对数尺度</span><span>1,000 km</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About the lab <small>关于实验室</small></h2>
+      <div class="two">
+        <p class="lede">A capillary in the eye and a city seen from orbit differ by eleven orders of magnitude. The problems of reading them are surprisingly alike.</p>
+        <div>
+          <p>Both are images where labels are scarce, signals are faint, and a wrong answer has consequences. We work on the methods these problems share, and apply them in two domains: medicine and aerospace.</p>
+          <p class="cn">眼底的一根毛细血管和轨道上俯瞰的一座城市，尺度相差十一个数量级，但读懂它们的难题很相似：标注稀缺、信号微弱、出错代价高。我们研究这些问题背后的共性方法，并应用于医学与空天两大领域。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" class="tint">
+    <div class="wrap">
+      <h2>Research <small>研究方向</small></h2>
+      <div class="rows">
+        <div class="row">
+          <h3>Medical intelligence <small>医学智能</small></h3>
+          <ul>
+            <li>Ophthalmic AI and glaucoma diagnosis</li>
+            <li>Biomarker discovery and progression modeling</li>
+            <li>Medical knowledge graphs</li>
+            <li>Multimodal clinical agents</li>
+          </ul>
+        </div>
+        <div class="row">
+          <h3>Aerospace intelligence <small>空天智能</small></h3>
+          <ul>
+            <li>Satellite imagery analysis</li>
+            <li>Remote sensing detection and segmentation</li>
+            <li>Infrared drone detection and tracking</li>
+            <li>Perception for inspection platforms</li>
+          </ul>
+        </div>
+        <div class="row shared">
+          <h3>Methods they share <small>共性方法</small></h3>
+          <ul>
+            <li>Label-efficient and unsupervised learning</li>
+            <li>Multimodal fusion</li>
+            <li>Fairness and trustworthiness</li>
+            <li>Lightweight deployment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap">
+      <h2>Selected publications <small>代表论文</small></h2>
+      <ul class="pubs">
+        <li>
+          <div class="title">Fair-Eye Net: A Fair, Trustworthy, Multimodal Integrated Glaucoma Full Chain AI System</div>
+          <div class="venue">IEEE EMBC 2026 <span class="award">Best Paper Award</span></div>
+        </li>
+        <!-- Add more entries by copying this block:
+        <li>
+          <div class="title">Paper title</div>
+          <div class="venue">Venue, Year</div>
+        </li>
+        -->
+      </ul>
+    </div>
+  </section>
+
+  <section id="team" class="tint">
+    <div class="wrap">
+      <h2>Team <small>团队</small></h2>
+      <div class="people">
+        <div class="person">
+          <div class="name">Cheng Huang 黄成</div>
+          <div class="role">Principal Investigator</div>
+        </div>
+        <div class="person open">
+          <div class="name">Your name here</div>
+          <div class="role">PhD, MSc, and undergraduate positions are open</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="join">
+    <div class="wrap">
+      <h2>Join the lab <small>加入我们</small></h2>
+      <p>We welcome students from computer science, electronic engineering, biomedical engineering, remote sensing, and related fields. Send your CV and a few lines on what you want to work on.</p>
+      <p class="cn">欢迎计算机、电子信息、生物医学工程、遥感等背景的同学。请将简历和研究兴趣简述发送至以下邮箱。</p>
+      <a class="mail" href="mailto:orange.lab.uestc@outlook.com">orange.lab.uestc@outlook.com</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="y">2026</span> ORANGE Lab, University of Electronic Science and Technology of China</div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
