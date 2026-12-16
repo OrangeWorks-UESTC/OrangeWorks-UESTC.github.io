@@ -13,8 +13,10 @@ function setMenu(open) {
    On a dark photo hero it uses white text and the white logo, elsewhere dark text and the dark logo. */
 const heroSection = document.querySelector('.hero');
 const brandLogo = document.querySelector('.brand img');
-const LOGO_ON_DARK = 'logo/logo.png';
-const LOGO_ON_LIGHT = 'logo/logo-dark.png';
+/* paths are built from where this script lives, so pages inside folders (people/...) work too */
+const SITE_ROOT = new URL('.', document.currentScript.src).href;
+const LOGO_ON_DARK = SITE_ROOT + 'logo/logo.png';
+const LOGO_ON_LIGHT = SITE_ROOT + 'logo/logo-dark.png';
 
 function useLogo(img, file) {
     if (!img || img.getAttribute('src') === file) return;
