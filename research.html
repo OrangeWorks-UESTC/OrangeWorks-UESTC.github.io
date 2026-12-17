@@ -12,6 +12,14 @@
 /* Demo sections: title on its own line, description under it across the full width */
 .demo-band .section-head { display: block; }
 .demo-band .section-head p { max-width: none; margin-top: 20px; }
+
+/* Publication band: dark strip, title on the left, one sentence and the Scholar button on the right */
+.pub-band { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; padding: clamp(64px, 8vw, 120px) var(--pad); background: #0c0e12; color: #fff; }
+.pub-band .label { color: #ffa25a; }
+.pub-band h2 { font-size: clamp(30px, 4.2vw, 60px); font-weight: 800; letter-spacing: -.035em; line-height: 1.06; text-wrap: balance; }
+.pub-side p { color: #c9cdd4; font-size: 18px; line-height: 1.6; }
+.pub-side .button { margin-top: 26px; }
+@media (max-width: 860px) { .pub-band { grid-template-columns: 1fr; align-items: start; } }
 </style>
 </head>
 
@@ -246,21 +254,16 @@ document.getElementById('strikeLoad').addEventListener('click', function () {
 })();
 </script>
 
-<section class="page-hero">
-    <canvas id="stars" aria-hidden="true"></canvas>
-    <div class="photo" data-photo="image/publications" aria-hidden="true"></div>
-    <div class="page-hero-content">
-        <div class="kicker">Publication</div>
-        <p>Research Contributions in AI & Advanced Engineering.</p>
+<!-- Publication band. Replace user=XXXX with the real Google Scholar ID. -->
+<section class="pub-band" id="publication">
+    <div>
+        <div class="label">Publication</div>
+        <h2>Research Contributions in AI &amp; Advanced Engineering</h2>
     </div>
-</section>
-
-<section class="section">
-    <!-- Replace user=XXXX with the real Google Scholar ID. -->
-    <div class="pub-intro">
-        <p>Our publications can be found on the Google Scholar profile of <a href="https://scholar.google.com/citations?user=XXXX" target="_blank" rel="noopener noreferrer">Dr. Cheng Huang</a>.</p>
+    <div class="pub-side">
+        <p>Our publications can be found on the Google Scholar profile of Dr. Cheng Huang.</p>
+        <a class="button button-primary" href="https://scholar.google.com/citations?user=XXXX" target="_blank" rel="noopener noreferrer">Google Scholar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
     </div>
-
 </section>
 
 <section class="next">
