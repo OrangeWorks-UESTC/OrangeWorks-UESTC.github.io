@@ -8,6 +8,10 @@
 <title>Publications | Orange Works</title>
 <link rel="icon" type="image/png" href="logo/logo.png">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Publications page: one opening sentence, investigators, then the selected list */
+.pub-intro { max-width: 46em; margin-bottom: clamp(40px, 5vw, 64px); font-size: clamp(20px, 2vw, 28px); font-weight: 700; line-height: 1.35; letter-spacing: -.01em; }
+</style>
 </head>
 
 <body>
@@ -42,31 +46,115 @@
 </section>
 
 <section class="section">
-    <div class="publication-list">
+    <div class="pub-intro">
+        <p>Our full publication record is kept on Google Scholar, under the profiles of our investigators.</p>
+    </div>
 
-        <a class="publication" href="https://arxiv.org/abs/2607.04673" target="_blank" rel="noopener noreferrer">
-            <div class="publication-year">2026</div>
-            <div>
-                <h3>GlaKG: A Biomarker-Centric Fundus Knowledge Graph for Explainable Glaucoma Diagnosis and Risk Assessment</h3>
-                <p>IEEE BIBM 2026</p>
-            </div>
-            <div class="publication-arrow">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg>
-            </div>
-        </a>
+    <!-- Investigators. To point a card at a Google Scholar profile, replace the href of its last link
+         and change the link text to "Google Scholar". The PI link still holds the placeholder user=XXXX. -->
+    <div class="team-group">
+        <h2>Investigators</h2>
+        <div class="people-grid">
+            <article class="person-card">
+                <a class="portrait" href="member/cheng-huang.html" tabindex="-1" aria-hidden="true">
+                    <img src="member/photo-v/hc.png" alt="" loading="lazy" onerror="this.remove()">
+                </a>
+                <h3><a href="member/cheng-huang.html">Cheng Huang, Ph.D.</a></h3>
+                <p class="position">Incoming Professor, UESTC</p>
+                <p class="area">Medical AI &amp; Remote Sensing</p>
+                <a class="more" href="https://scholar.google.com/citations?user=XXXX" target="_blank" rel="noopener noreferrer">Google Scholar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
+            </article>
 
-        <div class="publication">
-            <div class="publication-year">2026</div>
-            <div>
-                <h3>Fair-Eye Net: A Fair, Trustworthy, Multimodal Integrated Glaucoma Full Chain AI System</h3>
-                <p>IEEE EMBC 2026 <em>Best Paper Award</em></p>
-            </div>
-            <div></div>
+            <article class="person-card">
+                <div class="portrait">
+                    <img src="member/photo-v/yyb.png" alt="" loading="lazy" onerror="this.remove()">
+                </div>
+                <h3>Yongbin Yu, Ph.D.</h3>
+                <p class="position">Professor, UESTC</p>
+                <p class="area">AI, EDA &amp; Memristor</p>
+                <a class="more" href="https://sise.uestc.edu.cn/info/1035/13638.htm" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
+            </article>
+
+            <article class="person-card">
+                <div class="portrait">
+                    <img src="member/photo-v/cal.png" alt="" loading="lazy" onerror="this.remove()">
+                </div>
+                <h3>Anlong Chen, Ph.D.</h3>
+                <p class="position">Associate Professor, UESTC</p>
+                <p class="area">LLM Coding &amp; Algorithm</p>
+                <a class="more" href="https://sise.uestc.edu.cn/info/1036/5721.htm" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
+            </article>
+
+            <article class="person-card">
+                <div class="portrait">
+                    <img src="member/photo-v/fmp.png" alt="" loading="lazy" onerror="this.remove()">
+                </div>
+                <h3>Manping Fan, Ph.D.</h3>
+                <p class="position">Senior Engineer, UESTC</p>
+                <p class="area">Engineering &amp; Applications</p>
+                <a class="more" href="https://sise.uestc.edu.cn/info/1037/5739.htm" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
+            </article>
+
+            <article class="person-card">
+                <div class="portrait">
+                    <img src="member/photo-v/hzb.png" alt="" loading="lazy" onerror="this.remove()">
+                </div>
+                <h3>Zongbo Hao, Ph.D.</h3>
+                <p class="position">Professor, UESTC</p>
+                <p class="area">AI &amp; Computer Vision</p>
+                <a class="more" href="https://faculty.uestc.edu.cn/haozongbo/zh_CN/index.htm" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
+            </article>
+
+            <article class="person-card">
+                <div class="portrait">
+                    <img src="member/photo-v/wxx.png" alt="" loading="lazy" onerror="this.remove()">
+                </div>
+                <h3>Xiangxiang Wang, Ph.D.</h3>
+                <p class="position">Associate Professor, UESTC</p>
+                <p class="area">AI, EDA &amp; Memristor</p>
+                <a class="more" href="https://sise.uestc.edu.cn/info/1037/11486.htm" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
+            </article>
+
+            <article class="person-card">
+                <div class="portrait">
+                    <img src="member/photo-v/ld.png" alt="" loading="lazy" onerror="this.remove()">
+                </div>
+                <h3>Ding Li, Ph.D.</h3>
+                <p class="position">Senior Engineer, UESTC</p>
+                <p class="area">Engineering &amp; Applications</p>
+                <a class="more" href="https://www.ili2c.org/homepage/member" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
+            </article>
         </div>
+    </div>
 
-        <!-- Add more published papers here. Copy one block above.
-             Use <a class="publication" href="..."> when there is a link, <div class="publication"> when there is none. -->
+    <div class="team-group">
+        <h2>Selected Publications</h2>
+        <div class="publication-list">
 
+            <a class="publication" href="https://arxiv.org/abs/2607.04673" target="_blank" rel="noopener noreferrer">
+                <div class="publication-year">2026</div>
+                <div>
+                    <h3>GlaKG: A Biomarker-Centric Fundus Knowledge Graph for Explainable Glaucoma Diagnosis and Risk Assessment</h3>
+                    <p>IEEE BIBM 2026</p>
+                </div>
+                <div class="publication-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg>
+                </div>
+            </a>
+
+            <div class="publication">
+                <div class="publication-year">2026</div>
+                <div>
+                    <h3>Fair-Eye Net: A Fair, Trustworthy, Multimodal Integrated Glaucoma Full Chain AI System</h3>
+                    <p>IEEE EMBC 2026 <em>Best Paper Award</em></p>
+                </div>
+                <div></div>
+            </div>
+
+            <!-- Add more published papers here. Copy one block above.
+                 Use <a class="publication" href="..."> when there is a link, <div class="publication"> when there is none. -->
+
+        </div>
     </div>
 </section>
 
