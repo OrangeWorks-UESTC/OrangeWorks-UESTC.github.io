@@ -16,7 +16,7 @@ const brandLogo = document.querySelector('.brand img');
 /* paths are built from where this script lives, so pages inside folders (people/...) work too */
 const SITE_ROOT = new URL('.', document.currentScript.src).href;
 const LOGO_ON_DARK = SITE_ROOT + 'logo/logo.png';
-const LOGO_ON_LIGHT = SITE_ROOT + 'logo/logo-dark.png';
+const LOGO_ON_LIGHT = SITE_ROOT + 'logo/logod.png';
 
 function useLogo(img, file) {
     if (!img || img.getAttribute('src') === file) return;
