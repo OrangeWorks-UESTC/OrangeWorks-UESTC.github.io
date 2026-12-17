@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#05070a">
+<meta name="theme-color" content="#f6f6f8">
 <meta name="description" content="The people of Orange Works.">
 <title>People | Orange Works</title>
 <link rel="icon" type="image/png" href="logo/logo.png">
@@ -42,6 +42,16 @@
 
 <section class="section team-page">
 
+    <!--
+        One "team-group" per group, one "person-card" per person.
+        In a card, every line except the name can be deleted when not needed:
+          img       picture in member/photo-v/
+          position  title and institution
+          area      research area
+          more      link to the person's homepage (opens in a new tab)
+        To add someone, copy a whole <article> ... </article> block inside the right group.
+    -->
+
     <!-- ============ Principal Investigator ============ -->
     <div class="team-group">
         <h2>Principal Investigator</h2>
@@ -49,19 +59,18 @@
 
             <article class="person-card">
                 <a class="portrait" href="member/cheng-huang.html" tabindex="-1" aria-hidden="true">
-                    <!-- Portrait: upload image/cheng-huang.jpg (4:5, about 800 x 1000). Until then the initials show. -->
                     <img src="member/photo-v/hc.png" alt="" loading="lazy" onerror="this.remove()">
                 </a>
                 <h3><a href="member/cheng-huang.html">Cheng Huang, Ph.D.</a></h3>
                 <p class="position">Incoming Professor, UESTC</p>
-                <p class="area">Medical AI & Remote Sensing</p>
+                <p class="area">Medical AI &amp; Remote Sensing</p>
                 <a class="more" href="member/cheng-huang.html">Details <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
             </article>
 
         </div>
     </div>
 
-        <!-- ============ Co-Principal Investigators ============ -->
+    <!-- ============ Co-Principal Investigators ============ -->
     <div class="team-group">
         <h2>Co-Principal Investigators</h2>
         <div class="people-grid">
@@ -72,8 +81,8 @@
                 </div>
                 <h3>Yongbin Yu, Ph.D.</h3>
                 <p class="position">Professor, UESTC</p>
-                <p class="area">AI, EDA & Memristor</p>
-                <a class="more" href="https://sise.uestc.edu.cn/info/1035/13638.htm" target="_blank" rel="noopener noreferrer">Official Profile<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
+                <p class="area">AI, EDA &amp; Memristor</p>
+                <a class="more" href="https://sise.uestc.edu.cn/info/1035/13638.htm" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
             <article class="person-card">
@@ -82,8 +91,8 @@
                 </div>
                 <h3>Anlong Chen, Ph.D.</h3>
                 <p class="position">Associate Professor, UESTC</p>
-                <p class="area">LLM Coding & Algorithm</p>
-                <a class="more" href="https://sise.uestc.edu.cn/info/1036/5721.htm" target="_blank" rel="noopener noreferrer">Official Profile<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
+                <p class="area">LLM Coding &amp; Algorithm</p>
+                <a class="more" href="https://sise.uestc.edu.cn/info/1036/5721.htm" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
             <article class="person-card">
@@ -92,8 +101,8 @@
                 </div>
                 <h3>Manping Fan, Ph.D.</h3>
                 <p class="position">Senior Engineer, UESTC</p>
-                <p class="area">Engineering & Applications</p>
-                <a class="more" href="https://sise.uestc.edu.cn/info/1037/5739.htm" target="_blank" rel="noopener noreferrer">Official Profile<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
+                <p class="area">Engineering &amp; Applications</p>
+                <a class="more" href="https://sise.uestc.edu.cn/info/1037/5739.htm" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
             <article class="person-card">
@@ -102,7 +111,7 @@
                 </div>
                 <h3>Zongbo Hao, Ph.D.</h3>
                 <p class="position">Professor, UESTC</p>
-                <p class="area">AI & Computer Vision</p>
+                <p class="area">AI &amp; Computer Vision</p>
                 <a class="more" href="https://faculty.uestc.edu.cn/haozongbo/zh_CN/index.htm" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -112,8 +121,8 @@
                 </div>
                 <h3>Xiangxiang Wang, Ph.D.</h3>
                 <p class="position">Associate Professor, UESTC</p>
-                <p class="area">AI, EDA & Memristor</p>
-                <a class="more" href="https://sise.uestc.edu.cn/info/1037/11486.htm" target="_blank" rel="noopener noreferrer">Official Profile<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
+                <p class="area">AI, EDA &amp; Memristor</p>
+                <a class="more" href="https://sise.uestc.edu.cn/info/1037/11486.htm" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
             <article class="person-card">
@@ -122,52 +131,51 @@
                 </div>
                 <h3>Ding Li, Ph.D.</h3>
                 <p class="position">Senior Engineer, UESTC</p>
-                <p class="area">Engineering & Applications</p>
-                <a class="more" href="https://www.ili2c.org/homepage/member" target="_blank" rel="noopener noreferrer">Official Profile<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
+                <p class="area">Engineering &amp; Applications</p>
+                <a class="more" href="https://www.ili2c.org/homepage/member" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
         </div>
     </div>
 
-
-
-
-    <!-- ============ Add a group when the first person joins ============
-         Copy this whole block, change the heading, and fill in one person-card per member.
-         Suggested headings, in this order:
-         Postdoctoral Researchers / PhD Students / Master's Students / Research Staff / Research Interns
-
+    <!-- ============ Industry Fellows ============ -->
     <div class="team-group">
-        <h2>PhD Students</h2>
+        <h2>Industry Fellows</h2>
         <div class="people-grid">
 
             <article class="person-card">
-                <a class="portrait" href="member/firstname-lastname.html" tabindex="-1" aria-hidden="true">
-                    <span>FL</span>
-                    <img src="image/firstname-lastname.jpg" alt="" loading="lazy" onerror="this.remove()">
-                </a>
-                <h3><a href="member/firstname-lastname.html">Firstname Lastname</a></h3>
-                <p class="position">PhD Student</p>
-                <a class="mail" href="mailto:name@example.com">name@example.com</a>
-                <p class="area">Research area in a few words</p>
-                <a class="more" href="member/firstname-lastname.html">Read more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+                <div class="portrait">
+                    <img src="member/photo-v/hhl.png" alt="" loading="lazy" onerror="this.remove()">
+                </div>
+                <h3>Honglin He</h3>
+                <p class="position">Deputy Project Director</p>
+                <p class="area">Shenzhen Octopus Times Technology Development Co., Ltd.</p>
+            </article>
+
+            <article class="person-card">
+                <div class="portrait">
+                    <img src="member/photo-v/lkj.png" alt="" loading="lazy" onerror="this.remove()">
+                </div>
+                <h3>Kejun Liu</h3>
+                <p class="position">Strategic Sourcing Specialist</p>
+                <p class="area">Chengdu Road &amp; Bridge Engineering Co., Ltd.</p>
             </article>
 
         </div>
     </div>
-    -->
 
-    <!-- ============ Open seats ============ -->
-       <!-- ============ Postdoctoral Research Fellows ============ -->
+    <!-- ============ Postdoctoral Research Fellows ============ -->
     <div class="team-group">
         <h2>Postdoctoral Research Fellows</h2>
         <div class="people-grid">
+
             <a class="person-card open" href="join.html">
                 <div class="portrait"><span>+</span></div>
                 <h3>Open seat</h3>
                 <p class="area">We are hiring.</p>
                 <span class="more">How to join <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span>
             </a>
+
         </div>
     </div>
 
@@ -175,12 +183,14 @@
     <div class="team-group">
         <h2>PhD Students</h2>
         <div class="people-grid">
+
             <a class="person-card open" href="join.html">
                 <div class="portrait"><span>+</span></div>
                 <h3>Open seat</h3>
                 <p class="area">We are hiring.</p>
                 <span class="more">How to join <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span>
             </a>
+
         </div>
     </div>
 
@@ -189,14 +199,13 @@
         <h2>Master's Students</h2>
         <div class="people-grid">
 
-
             <article class="person-card">
                 <div class="portrait">
                     <img src="member/photo-v/hzy.png" alt="" loading="lazy" onerror="this.remove()">
                 </div>
                 <h3>Zeyu Han</h3>
                 <p class="position">Georgetown U</p>
-                <p class="area">Medical AI & LLM Reasoning</p>
+                <p class="area">Medical AI &amp; LLM Reasoning</p>
                 <a class="more" href="https://dinozeyu.github.io/" target="_blank" rel="noopener noreferrer">Personal Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -206,7 +215,7 @@
                 </div>
                 <h3>Jingxi Qiu</h3>
                 <p class="position">Georgetown U</p>
-                <p class="area">Trustworthy ML & Decision Making</p>
+                <p class="area">Trustworthy ML &amp; Decision Making</p>
                 <a class="more" href="https://jingxiqiu.com/" target="_blank" rel="noopener noreferrer">Personal Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -216,16 +225,16 @@
                 </div>
                 <h3>Fan Gao</h3>
                 <p class="position">UESTC</p>
-                <p class="area">LLM Reasoning & Tibetan NLP</p>
+                <p class="area">LLM Reasoning &amp; Tibetan NLP</p>
                 <a class="more" href="https://www.ili2c.org/" target="_blank" rel="noopener noreferrer">Personal Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
-            
+
         </div>
     </div>
 
-    <!-- ============ Research Interns ============ -->
+    <!-- ============ Undergraduate Students ============ -->
     <div class="team-group">
-        <h2>Undergraduate's Students</h2>
+        <h2>Undergraduate Students</h2>
         <div class="people-grid">
 
             <article class="person-card">
@@ -234,13 +243,13 @@
                 </div>
                 <h3>Dilnur Alim</h3>
                 <p class="position">UESTC</p>
-                <p class="area">LLM & Medical AI</p>
+                <p class="area">LLM &amp; Medical AI</p>
             </article>
-            
+
         </div>
     </div>
 
-        <!-- ============ Current Collaborators ============ -->
+    <!-- ============ Current Collaborators ============ -->
     <div class="team-group">
         <h2>Current Collaborators</h2>
         <div class="people-grid">
@@ -251,7 +260,7 @@
                 </div>
                 <h3>Tsengdar Lee, Ph.D.</h3>
                 <p class="position">Chief Scientist, NASA</p>
-                <p class="area">Remote Sensing & Weather Forecasting</p>
+                <p class="area">Remote Sensing &amp; Weather Forecasting</p>
                 <a class="more" href="https://science.nasa.gov/people/high-end-computing-program-manager/" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -261,7 +270,7 @@
                 </div>
                 <h3>Jia Zhang, Ph.D.</h3>
                 <p class="position">Professor, SMU</p>
-                <p class="area">Knowledge Graphs & Cloud Computing</p>
+                <p class="area">Knowledge Graphs &amp; Cloud Computing</p>
                 <a class="more" href="https://s2.smu.edu/~jiazhang/" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -271,7 +280,7 @@
                 </div>
                 <h3>Yadi Liu, Ph.D.</h3>
                 <p class="position">Professor, FYUST</p>
-                <p class="area">Quantitative Finance & AI for Finance</p>
+                <p class="area">Quantitative Finance &amp; AI for Finance</p>
                 <a class="more" href="https://www.linkedin.com/in/yadi-liu-a957402a2/" target="_blank" rel="noopener noreferrer">Personal Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -281,8 +290,8 @@
                 </div>
                 <h3>Xiaoying Tang, Ph.D.</h3>
                 <p class="position">Assistant Professor, CUHK(SZ)</p>
-                <p class="area">Theoretical Machine Learning & LLM</p>
-                <a class="more" href="https://xiaoyingtang-cuhk.github.io/" target="_blank" rel="noopener noreferrer">Personal profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
+                <p class="area">Theoretical Machine Learning &amp; LLM</p>
+                <a class="more" href="https://xiaoyingtang-cuhk.github.io/" target="_blank" rel="noopener noreferrer">Personal Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
             <article class="person-card">
@@ -291,7 +300,7 @@
                 </div>
                 <h3>Xiaoli Ma, Ph.D.</h3>
                 <p class="position">Associate Professor, Ship U</p>
-                <p class="area">Market Analysis & AI for Finance</p>
+                <p class="area">Market Analysis &amp; AI for Finance</p>
                 <a class="more" href="https://www.linkedin.com/in/xiaoli-ma-811113235/" target="_blank" rel="noopener noreferrer">Personal Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -301,7 +310,7 @@
                 </div>
                 <h3>Ye Aung Moe, Ph.D.</h3>
                 <p class="position">Assistant Professor, UNA</p>
-                <p class="area">Finance & AI for Finance</p>
+                <p class="area">Finance &amp; AI for Finance</p>
                 <a class="more" href="https://yam3moe.github.io/" target="_blank" rel="noopener noreferrer">Personal Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -311,7 +320,7 @@
                 </div>
                 <h3>Mao Lin, M.D.</h3>
                 <p class="position">Chief Physician, West China Hospital</p>
-                <p class="area">Vitiligo & Eczema</p>
+                <p class="area">Vitiligo &amp; Eczema</p>
                 <a class="more" href="https://www.wctfh.cn/info/1150/4793.htm" target="_blank" rel="noopener noreferrer">Personal Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -321,8 +330,8 @@
                 </div>
                 <h3>Yanmei Li, M.D.</h3>
                 <p class="position">Chief Physician, West China Hospital</p>
-                <p class="area">Vitiligo & Acne</p>
-                <a class="more" href="https://wchscu.cn/news/doctordetail?deptCode=1655&doctorId=1448164358549495808&deptCategoryCode=6200-PFK&deptCategoryName=%E8%80%81%E5%B9%B4%E7%97%85%E4%B8%93%E7%A7%91%E9%97%A8%E8%AF%8A" target="_blank" rel="noopener noreferrer">Personal Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
+                <p class="area">Vitiligo &amp; Acne</p>
+                <a class="more" href="https://wchscu.cn/news/doctordetail?deptCode=1655&amp;doctorId=1448164358549495808&amp;deptCategoryCode=6200-PFK&amp;deptCategoryName=%E8%80%81%E5%B9%B4%E7%97%85%E4%B8%93%E7%A7%91%E9%97%A8%E8%AF%8A" target="_blank" rel="noopener noreferrer">Personal Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
             <article class="person-card">
@@ -331,14 +340,14 @@
                 </div>
                 <h3>Jiahao Li</h3>
                 <p class="position">Ph.D. Candidate, City U</p>
-                <p class="area">Depth Estimation & Stereo Matching</p>
+                <p class="area">Depth Estimation &amp; Stereo Matching</p>
                 <a class="more" href="https://jarvislee0423.github.io/" target="_blank" rel="noopener noreferrer">Personal Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
         </div>
     </div>
 
-<!-- ============ Past Collaborators ============ -->
+    <!-- ============ Past Collaborators ============ -->
     <div class="team-group">
         <h2>Past Collaborators</h2>
         <div class="people-grid">
@@ -349,7 +358,7 @@
                 </div>
                 <h3>Guanghua Xiao, Ph.D.</h3>
                 <p class="position">Professor, WUSTL</p>
-                <p class="area">Bioinformatics & Medical AI</p>
+                <p class="area">Bioinformatics &amp; Medical AI</p>
                 <a class="more" href="https://qbrc.swmed.edu/labs/xiaolab/" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -359,7 +368,7 @@
                 </div>
                 <h3>Yang Xie, Ph.D.</h3>
                 <p class="position">Professor, WUSTL</p>
-                <p class="area">Bioinformatics & Medical AI</p>
+                <p class="area">Bioinformatics &amp; Medical AI</p>
                 <a class="more" href="https://qbrc.swmed.edu/labs/xielab/" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -369,7 +378,7 @@
                 </div>
                 <h3>Wenqi Shi, Ph.D.</h3>
                 <p class="position">Assistant Professor, WUSTL</p>
-                <p class="area">Agentic AI & Trustworthy clinical AI</p>
+                <p class="area">Agentic AI &amp; Trustworthy clinical AI</p>
                 <a class="more" href="https://wshi83.github.io/" target="_blank" rel="noopener noreferrer">Personal Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -379,7 +388,7 @@
                 </div>
                 <h3>Karanjit Kooner, M.D.</h3>
                 <p class="position">Associate Professor, UTSW</p>
-                <p class="area">Ophthalmology, Glaucoma & AI</p>
+                <p class="area">Ophthalmology, Glaucoma &amp; AI</p>
                 <a class="more" href="https://utswmed.org/doctors/karanjit-kooner/" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -389,7 +398,7 @@
                 </div>
                 <h3>Jui-Kai Wang, Ph.D.</h3>
                 <p class="position">Assistant Professor, UTSW</p>
-                <p class="area">Ophthalmic Imaging & AI</p>
+                <p class="area">Ophthalmic Imaging &amp; AI</p>
                 <a class="more" href="https://profiles.utsouthwestern.edu/profile/233969/jui-kai-wang.html" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -399,7 +408,7 @@
                 </div>
                 <h3>Beichen Hu, Ph.D.</h3>
                 <p class="position">Instructor, UTSW</p>
-                <p class="area">Medical Imaging & Radiation Therapy</p>
+                <p class="area">Medical Imaging &amp; Radiation Therapy</p>
                 <a class="more" href="https://profiles.utsouthwestern.edu/profile/242741/beichen-hu.html" target="_blank" rel="noopener noreferrer">Official Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -409,7 +418,7 @@
                 </div>
                 <h3>Junhao Shen, Ph.D.</h3>
                 <p class="position">DL Framework Engineer, NVIDIA</p>
-                <p class="area">GNN & Recommender Systems</p>
+                <p class="area">GNN &amp; Recommender Systems</p>
                 <a class="more" href="https://www.linkedin.com/in/shenjunhao/" target="_blank" rel="noopener noreferrer">Personal Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -419,7 +428,7 @@
                 </div>
                 <h3>Hao Tian, Ph.D.</h3>
                 <p class="position">Algorithm Expert, Style 3D</p>
-                <p class="area">AI Agentic for 3D Design</p>
+                <p class="area">Agentic AI for 3D Design</p>
                 <a class="more" href="https://henrytianhao.github.io/" target="_blank" rel="noopener noreferrer">Personal Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
@@ -429,7 +438,7 @@
                 </div>
                 <h3>Yao Ma</h3>
                 <p class="position">Ph.D. Candidate, UNL</p>
-                <p class="area">Corporate Governance & AI for Finance</p>
+                <p class="area">Corporate Governance &amp; AI for Finance</p>
                 <a class="more" href="https://business.unl.edu/person/yao-ma/" target="_blank" rel="noopener noreferrer">Personal Profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10L13 3M7 3h6v6"/></svg></a>
             </article>
 
