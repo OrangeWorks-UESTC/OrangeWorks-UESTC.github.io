@@ -194,6 +194,32 @@
     <iframe class="demo-frame" src="demo/fordow.html" title="Interactive schematic of the June 2025 strike on the Fordow enrichment site: penetrators entering two ventilation shafts above a buried hall" loading="lazy"></iframe>
 </section>
 
+<!-- Third demo: an outside project, shown from its author's own site. Nothing of it is stored in this repository. -->
+<section class="section demo-band" id="strike" style="border-top: 0; padding-top: 0">
+    <div class="section-head">
+        <div>
+            <div class="label">External project</div>
+            <h2>Global<br>Thermonuclear Strike.</h2>
+        </div>
+        <p>From one bunker to one city. A 3D map simulation by Farhan Yusuf Nugroho, open source under the MIT licence: the blast radii of a single 100 kT airburst at 750 m, drawn on real terrain. Not an Orange Works project; it runs from the author&rsquo;s site. <a href="https://github.com/farhannysf/global-thermonuclear-strike" target="_blank" rel="noopener" style="color: var(--orange-text); font-weight: 700">Source on GitHub</a></p>
+    </div>
+    <div class="demo-frame" style="position: relative; overflow: hidden; background: #0c0e12">
+        <iframe id="strikeFrame" data-src="https://global-thermonuclear-strike.netlify.app/" title="Global Thermonuclear Strike, a 3D map simulation by Farhan Yusuf Nugroho" allow="fullscreen" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe>
+        <div id="strikeCover" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; color: #fff">
+            <p style="max-width: 34em; color: rgba(255,255,255,.75)">The simulation loads a full 3D globe and is heavy on older machines and phones. To use it: Arm Warhead, then right-click the map (double-tap on a phone).</p>
+            <button type="button" id="strikeLoad" class="button button-primary" style="cursor: pointer">Load the simulation</button>
+            <a href="https://global-thermonuclear-strike.netlify.app/" target="_blank" rel="noopener" style="color: rgba(255,255,255,.75); font-size: 14px; text-decoration: underline">Open in a new tab instead</a>
+        </div>
+    </div>
+</section>
+<script>
+document.getElementById('strikeLoad').addEventListener('click', function () {
+    var frame = document.getElementById('strikeFrame');
+    frame.src = frame.dataset.src;
+    document.getElementById('strikeCover').remove();
+});
+</script>
+
 <section class="next">
     <h2>Read the papers.</h2>
     <a href="publications.html" class="button button-primary">Publications <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
