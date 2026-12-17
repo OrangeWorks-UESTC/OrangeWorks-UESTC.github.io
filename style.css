@@ -416,7 +416,7 @@ a.research-card { display: block; }
 .profile-photo .photo { background-position: center top; }
 .profile-id .back { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--orange-text); }
 .profile-id .back::before { content: ""; width: 34px; height: 2px; background: var(--orange); }
-.profile-id h1 { margin-top: 20px; font-size: clamp(40px, 6.2vw, 92px); font-weight: 800; line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+.profile-id h1 { margin-top: 18px; font-size: clamp(32px, 3.8vw, 58px); font-weight: 800; line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
 .titles { list-style: none; margin-top: 26px; font-size: clamp(17px, 1.5vw, 20px); color: #3b4049; }
 .titles li:first-child { font-weight: 700; color: var(--white); }
 .titles li + li { margin-top: 4px; }
