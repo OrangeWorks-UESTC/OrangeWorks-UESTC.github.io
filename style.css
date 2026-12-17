@@ -530,3 +530,6 @@ a.research-card { display: block; }
     pointer-events: none;
 }
 .person-card[data-tag][data-tag-at="bottom"]::after { top: auto; bottom: 22px; }
+/* stamp colours: orange unless the card says otherwise with data-tag-color="red" or "blue" */
+.person-card[data-tag][data-tag-color="red"]::after { color: #c4161c; border-color: #c4161c; }
+.person-card[data-tag][data-tag-color="blue"]::after { color: #1d5fbf; border-color: #1d5fbf; }
