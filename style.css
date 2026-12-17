@@ -514,16 +514,19 @@ a.research-card { display: block; }
     .person-card .portrait { width: 64px; height: 64px; }
 }
 
-/* ---- corner stamp on a member card: <article class="person-card" data-tag="Advisor"> ----
-   Sits inside the card's top right corner, tilted like a rubber stamp. */
-.person-card[data-tag] { position: relative; padding-top: 44px; }
+/* ---- stamp on a member card: <article class="person-card" data-tag="Advisor"> ----
+   Sits inside the card on the right, level with the name, tilted like a rubber stamp.
+   The card keeps its normal size. For a long name that would run under the stamp,
+   add data-tag-at="bottom" to put the stamp in the bottom right corner instead. */
+.person-card[data-tag] { position: relative; }
 .person-card[data-tag]::after {
     content: attr(data-tag);
-    position: absolute; top: 18px; right: 16px;   /* inside the top right corner */
+    position: absolute; top: 30px; right: 16px;
     padding: 2px 8px 1px;
     font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; line-height: 1.4;
     color: var(--orange-text);
     border: 1.5px solid var(--orange-text); border-radius: 3px;
-    transform: rotate(14deg); transform-origin: center;   /* then tilted about its own centre */
+    transform: rotate(14deg); transform-origin: center;
     pointer-events: none;
 }
+.person-card[data-tag][data-tag-at="bottom"]::after { top: auto; bottom: 22px; }
