@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Earth penetrator, to scale | Orange Works</title>
+<title>Fordow, 22 June 2025 (schematic) | Orange Works</title>
 <style>
 /* Embedded in research.html through an iframe. One screen: status row, 3D section view, control row.
    Colours follow the Orange Works light theme. */
@@ -47,10 +47,10 @@ input[type=range]{width:120px;accent-color:var(--orange)}
   <div id="status" aria-live="polite">Standing by</div>
 </header>
 <div class="legend">
-  <span><i style="background:#a39a84"></i>Topsoil</span><span><i style="background:#e9d53c"></i>Detonation products</span>
+  <span><i style="background:#a39a84"></i>Surface rubble</span><span><i style="background:#e9d53c"></i>Detonation products</span>
   <span><i style="background:#8d8f8a"></i>Weathered rock</span><span><i style="background:#2f48e0"></i>Casing fragments</span>
   <span><i style="background:#737674"></i>Bedrock</span><span><i style="background:#2f9a45"></i>Concrete debris</span>
-  <span><i style="background:#bfc1be"></i>Concrete lining</span><span><i style="background:#5d605e"></i>Rock debris</span>
+  <span><i style="background:#bfc1be"></i>Concrete (caps, lining)</span><span><i style="background:#5d605e"></i>Rock debris</span>
 </div>
 <div class="stage" id="stage">
   <div id="err">This browser cannot start WebGL, so the 3D view is unavailable.</div>
@@ -60,7 +60,7 @@ input[type=range]{width:120px;accent-color:var(--orange)}
   <label for="zoom">Zoom<input id="zoom" type="range" min="0" max="100" value="0"></label>
   <label for="slow"><input id="slow" type="checkbox">Slow motion</label>
   <button id="resetBtn" type="button">Reset</button>
-  <span class="note">Illustrative animation, not a solver result. Geometry is to scale; speeds, resistances and blast radii are chosen for clarity.</span>
+  <span class="note">Schematic, not a solver result. Weapon sequence follows the U.S. briefing of 26 June 2025. Site structure, depths, speeds and damage are illustrative; the real damage is disputed.</span>
 </footer>
 
 <script src="three.min.js"></script>
@@ -80,13 +80,14 @@ scene.add(new THREE.AmbientLight(0xffffff, .62));
 const sun = new THREE.DirectionalLight(0xffffff, .7); sun.position.set(-60, 120, 90); scene.add(sun);
 const rnd = (a, b) => a + Math.random() * (b - a);
 
-// ---- site: 80 m wide block of ground, cut open at z = 0. A concrete-lined hall sits under about 56 m of cover.
-const X0 = -40, X1 = 40, YB = -80, ZB = -16, COLW = 10, COLZ = -5, COLY = -72, E = .5;
-const S = {soil: -10, rock1: -28, roofTop: -56.5, roofBot: -58, floorTop: -66, floorBot: -67.5, hx: 24, hxo: 25.5, zc: -12, zco: -13.5};
-const HEX = [0, 0xa39a84, 0x8d8f8a, 0x737674, 0xbfc1be], NAME = ['cavity', 'topsoil', 'weathered rock', 'bedrock', 'concrete'], DEC = [0, 3, 8, 14, 45], SOFT = [0, 1.3, 1.1, 1, .7];
+// ---- site (schematic): block of mountain rock cut open at z = 0. Lined hall under about 85 m of cover, two capped ventilation shafts.
+const X0 = -40, X1 = 40, YB = -110, ZB = -16, COLW = 10, COLZ = -5, COLY = -100, E = .5, SHAFTS = [-9, 9], PLANE_Y = 40;
+const S = {soil: -4, rock1: -14, roofTop: -84.5, roofBot: -86, floorTop: -94, floorBot: -95.5, hx: 24, hxo: 25.5, zc: -12, zco: -13.5};
+const HEX = [0, 0xa39a84, 0x8d8f8a, 0x737674, 0xbfc1be], NAME = ['cavity', 'surface rubble', 'weathered rock', 'bedrock', 'concrete'], DEC = [0, 3, 8, 14, 45], SOFT = [0, 1.3, 1.1, 1, .7];
 const MATS = HEX.map(h => new THREE.MeshLambertMaterial({color: h})), COLS = HEX.map(h => new THREE.Color(h));
 function matAt(x, y, z) {
   if (y > 0 || y < YB || x < X0 || x > X1 || z < ZB || z > 0) return 0;
+  for (const sx of SHAFTS) { const dx = Math.abs(x - sx); if (dx < 2.5 && y > -3 && z > -3.5) return 4; if (dx < 1 && z > -2 && y <= -3 && y > S.roofBot - .01) return 0; }
   if (y > S.soil) return 1; if (y > S.rock1) return 2;
   if (y < S.roofTop && y > S.floorBot && Math.abs(x) < S.hxo && z > S.zco) return (Math.abs(x) < S.hx && y < S.roofBot && y > S.floorTop && z > S.zc) ? 0 : 4;
   return 3;
@@ -151,12 +152,14 @@ const propMat = new THREE.MeshLambertMaterial({color: 0x5f6468});
 [[-19, 3.2, 3], [-13, 2.4, 4.5], [-6, 4, 2.6], [1, 2.2, 3.4], [7, 5, 3], [14, 2.6, 4], [19.5, 3, 2.4]].forEach(([x, w, h]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 2.6), propMat); b.position.set(x, S.floorTop + h / 2, -9.6); scene.add(b); });
 { const b = new THREE.Mesh(new THREE.BoxGeometry(7, 3.5, 5), MATS[4]); b.position.set(-31, 1.75, -10); scene.add(b); }
 // depth scale on the cut face
-function textSprite(text, x, y, z) {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 56; const g = c.getContext('2d'); g.font = '600 32px "Helvetica Neue",Helvetica,Arial,sans-serif'; g.fillStyle = '#2b3440'; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(text, 250, 28);
+function textSprite(text, x, y, z, align) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 56; const g = c.getContext('2d'); g.font = '600 32px "Helvetica Neue",Helvetica,Arial,sans-serif'; g.fillStyle = '#2b3440'; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(text, align === 'right' ? 250 : 128, 28);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), transparent: true})); s.scale.set(17.6, 3.85, 1); s.position.set(x, y, z); scene.add(s); return s;
 }
+SHAFTS.forEach((sx, i) => { textSprite('Shaft ' + 'AB'[i], sx, 9.5, 0, 'center');
+  const strip = new THREE.Mesh(new THREE.PlaneGeometry(2, -S.roofBot - 9), new THREE.MeshBasicMaterial({color: 0x3f4342})); strip.position.set(sx, (S.roofBot - 9) / 2, -1.98); scene.add(strip); });
 { const pts = [];
-  for (let d = 0; d <= 80; d += 10) { pts.push(X0 - (d % 20 ? .8 : 1.6), -d, 0, X0, -d, 0); if (d % 20) continue; textSprite(d + ' m', X0 - 10.6, -d, 0); }
+  for (let d = 0; d <= 100; d += 10) { pts.push(X0 - (d % 20 ? .8 : 1.6), -d, 0, X0, -d, 0); if (d % 20) continue; textSprite(d + ' m', X0 - 10.6, -d, 0, 'right'); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pts), 3)); scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({color: 0x2b3440}))); }
 
 // ---- fragments: one point cloud, square points like a particle post-processor
@@ -182,7 +185,7 @@ function stepParticles(dt) {
       if (vx * vx + vy * vy + vz * vz < 5) { pSt[i] = 2; vx = vy = vz = 0; } else { vx *= -.3; vz *= -.3; vy *= -.25; }
       x = pPos[a]; y = pPos[a + 1]; z = pPos[a + 2];
     }
-    if (y < -90 || Math.abs(x) > 120 || z > 80 || z < -80) { pSt[i] = 0; y = -999; }
+    if (y < -125 || Math.abs(x) > 120 || z > 80 || z < -80) { pSt[i] = 0; y = -999; }
     pPos[a] = x; pPos[a + 1] = y; pPos[a + 2] = z; pVel[a] = vx; pVel[a + 1] = vy; pVel[a + 2] = vz;
   }
   pGeo.attributes.position.needsUpdate = true; pGeo.attributes.color.needsUpdate = true;
@@ -202,7 +205,7 @@ function crack(x, y, ang, segs, len, curl) {
 }
 
 // ---- penetrator (6 m long), aim marker, ejecta crown
-const BL = 6, BR = .4, V0 = 26, START_Y = 34;
+const BL = 6, BR = .4, V0 = 26;
 const bombMat = new THREE.MeshLambertMaterial({color: 0x3c4145});
 const bombG = new THREE.Group();
 { const body = new THREE.Mesh(new THREE.CylinderGeometry(BR, BR, BL - 1.5, 14), bombMat); body.position.y = 1.5 + (BL - 1.5) / 2; bombG.add(body);
@@ -213,28 +216,42 @@ const marker = new THREE.Mesh(new THREE.ConeGeometry(.9, 2.6, 12), new THREE.Mes
 const crownPts = []; for (let i = 0; i <= 10; i++) { const t = i / 10; crownPts.push(new THREE.Vector2(1 + 2.6 * Math.pow(t, 1.7), 3.6 * t)); }
 const crownGeo = new THREE.LatheGeometry(crownPts, 28), crownMat = new THREE.MeshLambertMaterial({color: HEX[1], side: THREE.DoubleSide});
 let crowns = [];
+// flying-wing silhouette that releases each weapon
+const planeG = new THREE.Group(), plane = {x: 0};
+{ const half = [[10.5, 0], [-3, 13], [-5.5, 13], [-1.8, 8.7], [-6.8, 4.4], [-4.2, 2], [-7.5, 0]], sh = new THREE.Shape();
+  sh.moveTo(half[0][0], half[0][1]); half.slice(1).forEach(p => sh.lineTo(p[0], p[1])); half.slice(1, -1).reverse().forEach(p => sh.lineTo(p[0], -p[1])); sh.closePath();
+  const g = new THREE.ExtrudeGeometry(sh, {depth: .9, bevelEnabled: false}); g.rotateX(-Math.PI / 2);
+  planeG.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({color: 0x2e3237}))); planeG.visible = false; scene.add(planeG); }
+let shaftN = [0, 0];
 
 // ---- sequence
-let bomb = null, blast = null, aimX = 0, clock = 0, focusX = 0, focusY = -30, shots = 0;
+let bomb = null, blast = null, aimX = SHAFTS[0], clock = 0, focusX = 0, focusY = -30;
 function setStatus(t) { if (statusEl.textContent !== t) statusEl.textContent = t; }
 function reset() {
-  columns.forEach(c => scene.remove(c.mesh)); columns = []; buildStatic(); aimX = 0; shots = 0;
+  columns.forEach(c => scene.remove(c.mesh)); columns = []; shaftN = [0, 0]; SHAFTS.forEach((sx, i) => { makeColumn(sx).shaft = i; }); aimX = SHAFTS[0]; planeG.visible = false;
   pSt.fill(0); pPos.fill(-999); cN = 0; cGeo.setDrawRange(0, 0);
   crowns.forEach(c => scene.remove(c.mesh)); crowns = []; bomb = null; blast = null; bombG.visible = false; marker.visible = true;
-  dropBtn.disabled = false; setStatus('Standing by. Click the ground to choose the impact point.');
+  dropBtn.disabled = false; setStatus('Standing by. Release goes to shaft A first; click a shaft or the ground to aim elsewhere.');
 }
 function drop() {
   if (bomb && bomb.phase !== 'done') return;
-  // reuse a nearby column so a second penetrator can follow the first one's channel
   let col = columns.find(c => aimX > c.x0 - COLW / 2 && aimX < c.x0 + COLW * 1.5);
-  if (col) aimX = Math.max(col.x0 + 3.2, Math.min(col.x0 + COLW - 3.2, aimX)); else { aimX = Math.max(X0 + 5, Math.min(X1 - 5, aimX)); col = makeColumn(aimX); }
-  shots++;
-  bomb = {phase: 'fall', x: aimX, y: START_Y, v: V0, t: 0, crown: null, lastCrack: 0};
-  bombG.position.set(bomb.x, bomb.y, 0); bombG.visible = true; marker.visible = false; dropBtn.disabled = true; setStatus(`Shot ${shots} · falling`);
+  // six weapons per shaft, then move to the other shaft; nothing more once both are done
+  if (col && col.shaft !== undefined && shaftN[col.shaft] >= 6) {
+    const o = 1 - col.shaft; if (shaftN[o] >= 6) { setStatus('Both shafts: 6 of 6 released. Reset to replay.'); return; }
+    aimX = SHAFTS[o]; col = columns.find(c => c.shaft === o);
+  }
+  if (col && col.shaft !== undefined) aimX = SHAFTS[col.shaft]; else if (col) aimX = Math.max(col.x0 + 3.2, Math.min(col.x0 + COLW - 3.2, aimX)); else { aimX = Math.max(X0 + 5, Math.min(X1 - 5, aimX)); col = makeColumn(aimX); }
+  const si = col.shaft, n = si !== undefined ? ++shaftN[si] : 0;
+  bomb = {phase: 'carry', x: aimX, y: PLANE_Y - 1.2 - BL, v: V0, t: 0, crown: null, lastCrack: 0, shaft: si, n,
+    mode: si === undefined ? 'kin' : solidAt(aimX, -1.5, -.25) ? 'cap' : 'deep', off: [.5, 3, 1.5, 4.5, 2.5][n % 5], tag: si !== undefined ? `Shaft ${'AB'[si]} · weapon ${n} of 6 · ` : 'Off the shafts · '};
+  plane.x = aimX - 80; planeG.position.set(plane.x, PLANE_Y, -1); planeG.visible = true;
+  bombG.visible = false; marker.visible = false; dropBtn.disabled = true; setStatus(bomb.tag + 'B-2 approaching the release point');
 }
 
 function stepBomb(dt) {
   const b = bomb; if (!b || b.phase === 'done') return; b.t += dt;
+  if (b.phase === 'carry') { if (plane.x < b.x) return; b.phase = 'fall'; bombG.position.set(b.x, b.y, 0); bombG.visible = true; setStatus(b.tag + 'weapon falling'); }
   if (b.phase === 'fuse') { if (b.t > .8) detonate(b); return; }
   if (b.phase === 'fall') {
     if (b.y <= 0) { b.phase = 'pen';
@@ -243,7 +260,7 @@ function stepBomb(dt) {
     const m = solidAt(b.x, b.y - 1.2, -.25) ? matAt(b.x, b.y - 1.2, -.25) : 0, depth = Math.round(-b.y);
     const inHall = b.y < S.roofBot && b.y > S.floorTop && Math.abs(b.x) < S.hx;
     if (m) b.v -= DEC[m] * dt; else b.v = Math.min(V0, b.v + 4 * dt);
-    setStatus(`Shot ${shots} · ` + (m ? `penetrating ${NAME[m]} · depth ${depth} m` : inHall ? `inside the hall · depth ${depth} m` : `following the existing channel · depth ${depth} m`));
+    setStatus(b.tag + (m ? `penetrating ${NAME[m]} · depth ${depth} m` : inHall ? `inside the hall · depth ${depth} m` : `${b.shaft !== undefined ? 'down the shaft' : 'following the existing channel'} · depth ${depth} m`));
     const cr = Math.min(1, -b.y / 4), sc = Math.min(1, Math.max(0, (S.roofTop - b.y) / 2)), vv = b.v;
     erode(b.x - 5, b.x + 5, b.y - 1, b.y > -8 ? 0 : b.y + BL + 1, (x, y, z) => {
       const dy = y < b.y ? b.y - y : y > b.y + BL ? y - b.y - BL : 0, r2 = (x - b.x) * (x - b.x) + z * z;
@@ -259,22 +276,25 @@ function stepBomb(dt) {
     if (b.crown) { const e = 1 - Math.pow(1 - Math.min(1, -b.y / 5), 2); b.crown.mesh.scale.set(.5 + .5 * e, Math.max(.01, e), .5 + .5 * e); }
     if (m && b.y < b.lastCrack - 1.1) { b.lastCrack = b.y;
       const sgn = Math.random() < .5 ? -1 : 1; crack(b.x + sgn * rnd(1.3, 2.4), b.y + rnd(0, 2), sgn > 0 ? rnd(-.6, .2) : Math.PI + rnd(-.2, .6), 5, .5, sgn * rnd(-.3, -.05)); }
-    if (inHall && b.y <= S.floorTop + .6) return detonate(b);
-    if (b.v < 1.2 || b.y < COLY + 1.5) { b.phase = 'fuse'; b.t = 0; setStatus(`Shot ${shots} · out of energy at ${depth} m · delay fuse`); }
+    if (b.mode === 'cap' && b.y <= -2.2) return detonate(b);
+    if (b.mode === 'deep' && b.y <= S.floorTop + b.off) return detonate(b);
+    if (b.mode === 'kin' && inHall && b.y <= S.floorTop + .6) return detonate(b);
+    if (b.v < 1.2 || b.y < COLY + 1.5) { b.phase = 'fuse'; b.t = 0; setStatus(b.tag + `out of energy at ${depth} m · delay fuse`); }
   }
   b.y -= b.v * dt; bombG.position.set(b.x, b.y, 0); focusX = b.x; focusY = Math.min(0, b.y);
 }
 
 function detonate(b) {
-  const cx = b.x, cy = b.y + BL / 2, inHall = Math.abs(cx) < S.hx && cy < S.roofBot + 1 && cy > S.floorBot - 1.5;
-  blast = {x: cx, y: cy, t: 0, R: 4.6, cracked: false, inHall}; b.phase = 'done'; bombG.visible = false; if (b.crown) b.crown.sink = .001;
+  const cap = b.mode === 'cap', cx = b.x, cy = cap ? b.y + 1 : b.y + BL / 2, inHall = Math.abs(cx) < S.hx && cy < S.roofBot + 1 && cy > S.floorBot - 1.5;
+  blast = {x: cx, y: cy, t: 0, R: cap ? 5.2 : 4.6, cracked: false, inHall}; b.phase = 'done'; bombG.visible = false; if (b.crown) b.crown.sink = .001;
   const burst = (n, c, v0, v1) => { for (let i = 0; i < n; i++) {
     const u = rnd(-1, 1), a = rnd(Math.PI, 2 * Math.PI), s = Math.sqrt(1 - u * u), v = rnd(v0, v1);
     spawn(cx + s * Math.cos(a) * .4, cy + u * 1.5, Math.min(-.1, s * Math.sin(a) * .4), s * Math.cos(a) * v, u * v + 1.5, s * Math.sin(a) * v, c); } };
-  burst(3400, C.yellow, .5, inHall ? 14 : 9); burst(900, C.blue, 6, 24); burst(200, C.green, 3, 12);
-  const n = shots; setStatus(`Shot ${n} · detonation at ${Math.round(-cy)} m` + (inHall ? ' · inside the hall' : ''));
+  if (cap) { burst(1400, C.yellow, .5, 10); burst(500, C.blue, 6, 22); burst(500, C.green, 4, 18); } else { burst(3400, C.yellow, .5, inHall ? 14 : 9); burst(900, C.blue, 6, 24); burst(200, C.green, 3, 12); }
+  setStatus(b.tag + (cap ? 'concrete cap blown off' : `detonation at ${Math.round(-cy)} m` + (inHall ? ' · inside the hall' : '')));
   setTimeout(() => { if (bomb !== b) return; dropBtn.disabled = false; marker.visible = true;
-    setStatus(inHall ? `Hall reached on shot ${n}.` : 'Stopped short of the hall. Drop again to follow the same channel.'); }, 4000);
+    if (b.shaft !== undefined) { const o = 1 - b.shaft; setStatus(`Shaft ${'AB'[b.shaft]}: ${b.n} of 6 released` + (cap ? ' · cap removed' : '')); if (b.n >= 6 && shaftN[o] < 6) aimX = SHAFTS[o]; }
+    else setStatus(inHall ? 'Hall reached.' : 'Stopped short of the hall, under about 85 m of rock.'); }, 4000);
 }
 function stepBlast(dt) {
   const b = blast; if (!b) return; b.t += dt;
@@ -298,11 +318,11 @@ function stepBlast(dt) {
 }
 
 // ---- camera: drag sideways to orbit, the zoom slider moves the target toward the action
-const FAR = 235, NEAR = 62;
+const FAR = 310, NEAR = 62;
 let az = -.42, el = .2, DIST = FAR; const target = new THREE.Vector3();
 function placeCamera() {
   const k = Math.max(0, Math.min(1, (FAR - DIST) / (FAR - NEAR)));
-  target.set(focusX * k, -36 + (focusY + 36) * k, -6);
+  target.set(focusX * k, -38 + (focusY + 38) * k, -6);
   camera.position.set(target.x + DIST * Math.sin(az) * Math.cos(el), target.y + DIST * Math.sin(el), target.z + DIST * Math.cos(az) * Math.cos(el)); camera.lookAt(target);
 }
 function resize() { const r = stage.getBoundingClientRect(); if (r.width < 10 || r.height < 10) return; renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.fov = r.width / r.height < 1 ? 46 : 32; camera.updateProjectionMatrix(); }
@@ -331,6 +351,7 @@ function frame(now) {
   stepBomb(dt); stepBlast(dt); stepParticles(dt);
   for (const c of crowns) if (c.sink > 0 && c.sink < 1) { c.sink = Math.min(1, c.sink + dt / 3.5); c.mesh.scale.y = 1 - .7 * c.sink; }
   marker.position.set(aimX, 3.5 + Math.sin(clock * 3) * .5, 0);
+  if (planeG.visible) { plane.x += 50 * dt; planeG.position.x = plane.x; if (plane.x > X1 + 90) planeG.visible = false; }
   placeCamera(); renderer.render(scene, camera);
 }
 dropBtn.addEventListener('click', drop);
