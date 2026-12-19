@@ -8,6 +8,13 @@
 <title>People | Orange Works</title>
 <link rel="icon" type="image/png" href="logo/logo.png">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Note from the PI beside the PI card */
+.pi-note { grid-column: 1 / -1; align-self: center; max-width: 44em; padding: 6px 0 6px 26px; border-left: 3px solid var(--orange); }
+.pi-note p { font-size: clamp(17px, 1.45vw, 21px); line-height: 1.55; color: #2b2f37; }
+.pi-note span { display: block; margin-top: 14px; font-weight: 800; letter-spacing: -.01em; }
+@media (min-width: 960px) { .pi-note { grid-column: 2 / -1; margin-left: 20px; } }
+</style>
 </head>
 
 <body>
@@ -66,6 +73,12 @@
                 <p class="area">Medical AI &amp; Remote Sensing</p>
                 <a class="more" href="member/cheng-huang.html">Details <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
             </article>
+
+            <!-- A note from the PI, shown to the right of the card (under it on narrow screens) -->
+            <div class="pi-note">
+                <p>It is a privilege to work alongside the distinguished faculty and gifted students you will meet below, and I am grateful for everything they bring to this lab. I am always looking for students with passion, and energy to spare.</p>
+                <span>Cheng Huang</span>
+            </div>
 
         </div>
     </div>
